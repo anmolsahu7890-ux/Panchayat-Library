@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panchayat Library — Gram Pustakalaya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Single-Screen 100svh Tactile Home Stage (inspired by madhurvirli.com architecture) -->
+  <main class="home" id="homeStage">
+    <!-- Layer 1: Infinite Isometric Diagonal Paving Grid -->
+    <svg class="ground" aria-hidden="true" preserveAspectRatio="none">
+      <defs>
+        <pattern id="pavingGrid" width="220" height="110" patternUnits="userSpaceOnUse" patternTransform="rotate(-17)">
+          <path d="M 220 0 L 0 0 0 110" fill="none" stroke="currentColor" stroke-width="1" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#pavingGrid)" />
+    </svg>
+
+    <!-- Top-left Language Translation Menu -->
+    <div class="lang-pill" title="Translate website language">
+      <label for="homeLangSelect" class="lang-pill-label" data-i18n="langLabel">LANGUAGE</label>
+      <select id="homeLangSelect" class="lang-select" aria-label="Select website language"></select>
+    </div>
+
+    <!-- Integrated Uploaded PANCHAYAT Logo Header -->
+    <header class="brand-crest">
+      <img src="assets/panchayat-logo.png" alt="PANCHAYAT" class="panchayat-logo-img" />
+      <p class="brand-tagline" data-i18n="tagline">GRAM PUSTAKALAYA &bull; COMMUNITY &amp; DIGITAL LIBRARY</p>
+    </header>
+
+    <!-- Top-right minimal live drawer shortcut -->
+    <button class="corner-pill" id="openIssuedBtn" type="button" title="View currently issued books">
+      <span id="homeIssuedLabel">ISSUED (0)</span>
+    </button>
+
+    <!-- Layer 3: Centered 5-Volume 3D Interactive Book Stack -->
+    <nav class="stack" aria-label="Panchayat Library Sections">
+      <!-- Ground contact shadow -->
+      <svg class="underlay" viewBox="0 0 400 120" aria-hidden="true">
+        <defs>
+          <radialGradient id="stackShadow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#3b3b39" stop-opacity="0.24" />
+            <stop offset="65%" stop-color="#3b3b39" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#3b3b39" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <ellipse cx="200" cy="60" rx="175" ry="44" fill="url(#stackShadow)" />
+      </svg>
+
+      <div class="scene" id="bookScene">
+        <!-- Volume 0 (Top): CATALOG — Deep Charcoal/Emerald Gold -->
+        <button type="button" class="volume p0" data-room="catalog" style="--slot-angle: 22deg; --own: #1b4332; --room-bg: #1b4332;">
+          <span class="box-3d">
+            <span class="face top">
+              <svg class="print" viewBox="0 0 255 180" aria-hidden="true">
+                <rect x="10" y="10" width="235" height="160" rx="6" fill="none" stroke="#c9a96e" stroke-width="1.5" />
+                <polygon points="127.5,64 134,82 153,82 138,93 144,111 127.5,100 111,111 117,93 102,82 121,82" fill="#c9a96e" />
+                <text x="127.5" y="136" text-anchor="middle" fill="#c9a96e" font-size="11" letter-spacing="3" font-weight="600">500+ CURATED TITLES</text>
+              </svg>
+            </span>
+            <span class="face bottom"></span>
+            <span class="face left">
+              <svg class="print" viewBox="0 0 180 54" aria-hidden="true">
+                <text x="20" y="34" fill="#c9a96e" font-size="18" font-weight="700" letter-spacing="2">VOL. I</text>
+                <text x="160" y="34" text-anchor="end" fill="#c9a96e" font-size="12" letter-spacing="2">***</text>
+              </svg>
+            </span>
+            <span class="face right">
+              <svg class="print" viewBox="0 0 180 54" aria-hidden="true">
+                <text x="90" y="32" text-anchor="middle" fill="#e5d7b8" font-size="12" letter-spacing="2.5">ISSUE &amp; RETURN DESK</text>
+              </svg>
+            </span>
+            <span class="face front">
+              <svg class="print" viewBox="0 0 255 54" aria-hidden="true">
+                <rect x="14" y="13" width="76" height="28" rx="3" fill="#c9a96e" />
+                <text id="vol0PillText" x="52" y="31" text-anchor="middle" fill="#1b4332" font-size="10" font-weight="700" letter-spacing="1.2">OPEN CATALOG</text>
+                <text id="vol0TitleText" x="242" y="34" text-anchor="end" fill="#c9a96e" font-size="16.5" font-weight="600" letter-spacing="3.2">BOOK CATALOG</text>
+              </svg>
+            </span>
+            <span class="face back"></span>
+          </span>
+        </button>
+
+        <!-- Volume 1: MEMBERSHIP — Terracotta Red -->
+        <button type="button" class="volume p1" data-room="membership" style="--slot-angle: 11deg; --own: #ad4a3b; --room-bg: #ad4a3b;">
+          <span class="box-3d">
+            <span class="face top">
+              <svg class="print" viewBox="0 0 255 180" aria-hidden="true">
+                <rect x="26" y="34" width="203" height="112" rx="4" fill="none" stroke="#f2dcc6" stroke-width="1.2" stroke-dasharray="5 4" />
+                <text x="127.5" y="95" text-anchor="middle" fill="#f2dcc6" font-size="13" letter-spacing="3" font-weight="600">FREE VILLAGE PASS</text>
+              </svg>
+            </span>
+            <span class="face bottom"></span>
+            <span class="face left">
+              <svg class="print" viewBox="0 0 180 54" aria-hidden="true">
+                <rect x="18" y="14" width="38" height="26" rx="3" fill="none" stroke="#f5dfd1" stroke-width="1.5" />
+                <circle cx="30" cy="27" r="4" fill="#f5dfd1" />
+                <line x1="39" y1="24" x2="50" y2="24" stroke="#f5dfd1" stroke-width="1.5" />
+                <line x1="39" y1="30" x2="48" y2="30" stroke="#f5dfd1" stroke-width="1.5" />
+                <text x="160" y="33" text-anchor="end" fill="#f5dfd1" font-size="16" font-weight="700" letter-spacing="2">II</text>
+              </svg>
+            </span>
+            <span class="face right">
+              <svg class="print" viewBox="0 0 180 54" aria-hidden="true">
+                <rect x="25" y="16" width="130" height="22" fill="#e9cfb8" />
+                <text x="90" y="31" text-anchor="middle" fill="#5c241b" font-size="10" font-weight="700" letter-spacing="1.5">ZERO DEPOSIT · ALL WARDS</text>
+              </svg>
+            </span>
+            <span class="face front">
+              <svg class="print" viewBox="0 0 255 54" aria-hidden="true">
+                <polygon points="14,13 108,13 108,41 14,41" fill="#e7ccb3" />
+                <polygon points="97,13 108,13 108,24" fill="#c9a88a" />
+                <text id="vol1PillText" x="58" y="31" text-anchor="middle" fill="#6b271e" font-size="10.5" font-weight="700" letter-spacing="1.5">GET CARD</text>
+                <text id="vol1TitleText" x="241" y="34" text-anchor="end" fill="#fff3e6" font-size="18" font-weight="600" letter-spacing="4">MEMBERSHIP</text>
+              </svg>
+            </span>
+            <span class="face back"></span>
+          </span>
+        </button>
+
+        <!-- Volume 2: DIGITAL HUB — Muted Plum -->
+        <button type="button" class="volume p2" data-room="digital" style="--slot-angle: 0deg; --own: #75496e; --room-bg: #75496e;">
+          <span class="box-3d">
+            <span class="face top">
+              <svg class="print" viewBox="0 0 255 180" aria-hidden="true">
+                <rect x="22" y="28" width="211" height="124" rx="6" fill="none" stroke="#e4d2e0" stroke-width="1.3" />
+                <text x="127.5" y="95" text-anchor="middle" fill="#f1e4ef" font-size="13" letter-spacing="3" font-weight="600">DIKSHA · PMGDISHA · E-SEVA</text>
+              </svg>
+            </span>
+            <span class="face bottom"></span>
+            <span class="face left">
+              <svg class="print" viewBox="0 0 180 54" aria-hidden="true">
+                <rect x="18" y="14" width="32" height="22" rx="2" fill="none" stroke="#ead8e6" stroke-width="1.6" />
+                <line x1="27" y1="40" x2="41" y2="40" stroke="#ead8e6" stroke-width="1.8" />
+                <text x="160" y="33" text-anchor="end" fill="#ead8e6" font-size="16" font-weight="700" letter-spacing="2">III</text>
+              </svg>
+            </span>
+            <span class="face right">
+              <svg class="print" viewBox="0 0 180 54" aria-hidden="true">
+                <text x="90" y="31" text-anchor="middle" fill="#ead8e6" font-size="11" letter-spacing="2">OFFLINE FIELD GUIDES</text>
+              </svg>
+            </span>
+            <span class="face front">
+              <svg class="print" viewBox="0 0 255 54" aria-hidden="true">
+                <rect x="14" y="13" width="84" height="28" fill="#d9c6d6" />
+                <text id="vol2PillText" x="56" y="31" text-anchor="middle" fill="#462541" font-size="9.5" font-weight="700" letter-spacing="1">2 WORKSTATIONS</text>
+                <text id="vol2TitleText" x="242" y="34" text-anchor="end" fill="#f7ebf5" font-size="17" font-weight="600" letter-spacing="3.5">DIGITAL HUB</text>
+              </svg>
+            </span>
+            <span class="face back"></span>
+          </span>
+        </button>
+
+        <!-- Volume 3: DONATIONS — Warm Ochre -->
+        <button type="button" class="volume p3" data-room="donate" style="--slot-angle: -11deg; --own: #c37746; --room-bg: #b86835;">
+          <span class="box-3d">
+            <span class="face top">
+              <svg class="print" viewBox="0 0 255 180" aria-hidden="true">
+                <rect x="20" y="25" width="215" height="130" rx="5" fill="none" stroke="#fde8d4" stroke-width="1.4" />
+                <text x="127.5" y="95" text-anchor="middle" fill="#fff3e6" font-size="13" letter-spacing="3" font-weight="600">COMMUNITY BOOK DRIVE</text>
+              </svg>
+            </span>
+            <span class="face bottom"></span>
+            <span class="face left">
+              <svg class="print" viewBox="0 0 180 54" aria-hidden="true">
+                <path d="M22 36 L22 18 L34 14 L46 18 L46 36 L34 32 Z" fill="none" stroke="#fff0df" stroke-width="1.6" />
+                <line x1="34" y1="14" x2="34" y2="32" stroke="#fff0df" stroke-width="1.4" />
+                <text x="160" y="33" text-anchor="end" fill="#fff0df" font-size="16" font-weight="700" letter-spacing="2">IV</text>
+              </svg>
+            </span>
+            <span class="face right">
+              <svg class="print" viewBox="0 0 180 54" aria-hidden="true">
+                <text x="90" y="31" text-anchor="middle" fill="#fff0df" font-size="11" letter-spacing="2">PLEDGE BOOKS TODAY</text>
+              </svg>
+            </span>
+            <span class="face front">
+              <svg class="print" viewBox="0 0 255 54" aria-hidden="true">
+                <rect x="14" y="13" width="76" height="28" fill="#f3d8bc" />
+                <text id="vol3PillText" x="52" y="31" text-anchor="middle" fill="#6b3412" font-size="9.8" font-weight="700" letter-spacing="1">SHARE A BOOK</text>
+                <text id="vol3TitleText" x="242" y="34" text-anchor="end" fill="#fff7ee" font-size="16.5" font-weight="600" letter-spacing="3">DONATE BOOKS</text>
+              </svg>
+            </span>
+            <span class="face back"></span>
+          </span>
+        </button>
+
+        <!-- Volume 4 (Bottom): PROGRAMS & TEAM — Slate Airmail Blue -->
+        <button type="button" class="volume p4" data-room="programs" style="--slot-angle: -22deg; --own: #3d6184; --room-bg: #3d6184;">
+          <span class="box-3d">
+            <span class="face top">
+              <svg class="print" viewBox="0 0 255 180" aria-hidden="true">
+                <rect x="8" y="8" width="239" height="164" fill="none" stroke="#dde7f1" stroke-width="3" stroke-dasharray="10 6" />
+                <text x="127.5" y="84" text-anchor="middle" fill="#dde7f1" font-size="12" letter-spacing="3" font-weight="600">WEEKLY CLUBS &amp; BLUEPRINT</text>
+                <text x="127.5" y="108" text-anchor="middle" fill="#f0c987" font-size="10.5" letter-spacing="2">ANMOL · HARSHIT · AAYUSH · NAYAN</text>
+              </svg>
+            </span>
+            <span class="face bottom"></span>
+            <span class="face left">
+              <svg class="print" viewBox="0 0 180 54" aria-hidden="true">
+                <rect x="14" y="12" width="152" height="30" fill="#dde7f1" />
+                <text x="90" y="31" text-anchor="middle" fill="#27435e" font-size="11" font-weight="700" letter-spacing="1.5">GRAM SABHA · EST. 2026</text>
+              </svg>
+            </span>
+            <span class="face right">
+              <svg class="print" viewBox="0 0 180 54" aria-hidden="true">
+                <text x="90" y="31" text-anchor="middle" fill="#dde7f1" font-size="11.5" font-weight="600" letter-spacing="1.8">EVENTS &amp; PROJECT TEAM</text>
+              </svg>
+            </span>
+            <span class="face front">
+              <svg class="print" viewBox="0 0 255 54" aria-hidden="true">
+                <rect x="0" y="0" width="255" height="6" fill="#b9463b" />
+                <rect x="0" y="48" width="255" height="6" fill="#b9463b" />
+                <rect x="14" y="13" width="76" height="28" fill="#dde7f1" />
+                <text id="vol4PillText" x="52" y="31" text-anchor="middle" fill="#233f5b" font-size="9.8" font-weight="700" letter-spacing="1">4 CLUBS / WK</text>
+                <text id="vol4TitleText" x="242" y="34" text-anchor="end" fill="#ffffff" font-size="16.5" font-weight="600" letter-spacing="2.8">EVENTS &amp; TEAM</text>
+              </svg>
+            </span>
+            <span class="face back"></span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Accessible & Narrow-Screen List Fallback (matches madhurvirli.com .projects pattern) -->
+      <ul class="projects" aria-label="Library Sections Fallback">
+        <li><button type="button" data-room-trigger="catalog" id="fallbackBtnCatalog">Book Catalog</button></li>
+        <li><button type="button" data-room-trigger="membership" id="fallbackBtnMembership">Membership Pass</button></li>
+        <li><button type="button" data-room-trigger="digital" id="fallbackBtnDigital">Digital Learning Hub</button></li>
+        <li><button type="button" data-room-trigger="donate" id="fallbackBtnDonate">Donate Books</button></li>
+        <li><button type="button" data-room-trigger="programs" id="fallbackBtnPrograms">Weekly Events &amp; Team</button></li>
+      </ul>
+    </nav>
+
+    <!-- Layer 2: Ground-Plane Corner Signatures -->
+    <h1 class="name">
+      <span data-i18n="cornerBrand">PANCHAYAT LIBRARY</span><br />
+      <span class="name-sub" id="cornerLiveSummary">LOADING COLLECTION...</span>
+    </h1>
+
+    <small class="copyright">
+      &copy; 2026 &bull; 1MV25IC007 &middot; 022 &middot; 001 &middot; 035
+    </small>
+  </main>
+
+  <!-- Color-Flood Transition Layer -->
+  <div class="flood" id="floodLayer" aria-hidden="true"></div>
+
+  <!-- Interactive Room Overlay (Slides open when clicking any volume) -->
+  <section class="room-shell" id="roomShell" aria-hidden="true">
+    <div class="room-topbar">
+      <button type="button" class="room-back-btn" id="closeRoomBtn" data-i18n="backToStack">&larr; BACK TO STACK</button>
+      <div class="room-tabs" id="roomTabs">
+        <button type="button" class="room-tab" data-switch-room="catalog" data-i18n="tabCatalog">Catalog</button>
+        <button type="button" class="room-tab" data-switch-room="membership" data-i18n="tabMembership">Membership</button>
+        <button type="button" class="room-tab" data-switch-room="digital" data-i18n="tabDigital">Digital Hub</button>
+        <button type="button" class="room-tab" data-switch-room="donate" data-i18n="tabDonate">Donate</button>
+        <button type="button" class="room-tab" data-switch-room="programs" data-i18n="tabPrograms">Programs &amp; Team</button>
+      </div>
+      <div class="room-topbar-right">
+        <select id="roomLangSelect" class="room-lang-select" aria-label="Translate website language"></select>
+        <button type="button" class="room-back-btn" id="roomIssuedBtn"><span id="roomIssuedLabel">Issued (0)</span></button>
+      </div>
+    </div>
+
+    <div class="room-container" id="roomContainer">
+      <!-- ROOM 1: CATALOG -->
+      <div class="room-panel" id="room-catalog">
+        <div class="room-head">
+          <div>
+            <span class="room-kicker" data-i18n="catKicker">VOLUME I &bull; CIRCULATION</span>
+            <h2 data-i18n="catHeading">Smart Book Catalog &amp; Issue Desk</h2>
+            <p data-i18n="catDesc">Search multilingual titles, filter by category or availability, and issue books directly against your Library Card.</p>
+          </div>
+          <div class="room-head-actions">
+            <button type="button" class="btn btn-light" id="openDashboardBtn" data-i18n="btnSnapshot">Collection Snapshot</button>
+            <button type="button" class="btn btn-gold" id="addBookModalBtn" data-i18n="btnAddBook">+ Add New Book</button>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="mini-stat"><strong id="statTotalBooks">0</strong><span data-i18n="statTotal">Total Copies</span></div>
+          <div class="mini-stat"><strong id="statAvailableBooks">0</strong><span data-i18n="statAvail">Ready to Issue</span></div>
+          <div class="mini-stat"><strong id="statMembers">0</strong><span data-i18n="statMembers">Village Members</span></div>
+          <div class="mini-stat"><strong id="statDonations">0</strong><span data-i18n="statDonated">Donated Books</span></div>
+        </div>
+
+        <div class="catalog-controls">
+          <input type="text" id="searchInput" class="input" data-i18n-placeholder="searchPlaceholder" placeholder="Search by book title, author, or topic..." />
+          <select id="languageFilter" aria-label="Filter by language"></select>
+          <select id="availabilityFilter" aria-label="Filter by availability">
+            <option value="All" data-i18n="allAvailability">All Availability</option>
+            <option value="Available" data-i18n="availOnly">Available Only</option>
+          </select>
+          <button class="btn btn-outline-dark" id="clearFiltersBtn" type="button" data-i18n="resetBtn">Reset</button>
+        </div>
+
+        <div class="category-pills" id="categoryPills"></div>
+        <div class="books-grid" id="booksGrid"></div>
+      </div>
+
+      <!-- ROOM 2: MEMBERSHIP -->
+      <div class="room-panel" id="room-membership">
+        <div class="room-head">
+          <div>
+            <span class="room-kicker" data-i18n="memKicker">VOLUME II &bull; FREE VILLAGE PASS</span>
+            <h2 data-i18n="memHeading">Library Membership Registration</h2>
+            <p data-i18n="memDesc">Register any Gram Panchayat resident in under 30 seconds and generate an instant Digital Library Card.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="paper-card">
+            <h3 data-i18n="memFormTitle">New Reader Registration</h3>
+            <form id="memberForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="memberName" data-i18n="lblFullName">Full Name</label>
+                  <input class="input" id="memberName" required placeholder="e.g., Sneha Patil" />
+                </div>
+                <div class="form-group">
+                  <label for="memberWard" data-i18n="lblWard">Village / Ward</label>
+                  <input class="input" id="memberWard" required placeholder="e.g., Ward 3 — Temple Road" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="memberGroup" data-i18n="lblCategory">Reader Category</label>
+                  <select id="memberGroup">
+                    <option>School Student</option>
+                    <option>College / Exam Aspirant</option>
+                    <option>Farmer / SHG Member</option>
+                    <option>Senior Citizen / General</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="memberLang" data-i18n="lblPrefLang">Preferred Language</label>
+                  <select id="memberLang"></select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-dark" style="width: 100%;" data-i18n="btnGenCard">Generate Digital Library Card</button>
+            </form>
+          </div>
+
+          <div class="paper-card">
+            <h3 data-i18n="memCardTitle">Latest Issued Library Pass</h3>
+            <div class="library-card-preview" id="memberCardPreview">
+              <div class="lib-card-head">
+                <div>
+                  <strong>GRAM PUSTAKALAYA</strong>
+                  <div style="font-size: 0.74rem; opacity: 0.8;" data-i18n="cardSubtitle">Panchayat Community Library Pass</div>
+                </div>
+                <span class="lib-card-id" id="cardMemberId">GP-2026-103</span>
+              </div>
+              <div class="lib-card-body">
+                <div><span data-i18n="cardLblName">Member Name</span><strong id="cardMemberName">Karthik Nair</strong></div>
+                <div><span data-i18n="cardLblWard">Ward / Village</span><strong id="cardMemberWard">Ward 4 — Market Street</strong></div>
+                <div><span data-i18n="cardLblGroup">Category</span><strong id="cardMemberGroup">High School Student</strong></div>
+                <div><span data-i18n="cardLblLang">Language</span><strong id="cardMemberLang">English</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROOM 3: DIGITAL HUB -->
+      <div class="room-panel" id="room-digital">
+        <div class="room-head">
+          <div>
+            <span class="room-kicker" data-i18n="digKicker">VOLUME III &bull; DIGITAL SEVA DESK</span>
+            <h2 data-i18n="digHeading">Digital Learning &amp; E-Seva Corner</h2>
+            <p data-i18n="digDesc">Offline NCERT/DIKSHA packs, competitive exam guides, UPI cyber-safety clinics, and farmer advisory portals.</p>
+          </div>
+        </div>
+        <div class="grid-2" id="digitalGrid"></div>
+      </div>
+
+      <!-- ROOM 4: DONATE BOOKS -->
+      <div class="room-panel" id="room-donate">
+        <div class="room-head">
+          <div>
+            <span class="room-kicker" data-i18n="donKicker">VOLUME IV &bull; COMMUNITY BOOK DRIVE</span>
+            <h2 data-i18n="donHeading">Donate Books &amp; Grow the Shelves</h2>
+            <p data-i18n="donDesc">Every donated title is immediately cataloged and made available for free borrowing across the village.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="paper-card">
+            <h3 data-i18n="donFormTitle">Record a Book Contribution</h3>
+            <form id="donateForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="donorName" data-i18n="lblDonorName">Donor / Organization Name</label>
+                  <input class="input" id="donorName" required placeholder="e.g., Alumni Association" />
+                </div>
+                <div class="form-group">
+                  <label for="donateQty" data-i18n="lblNumBooks">Number of Books</label>
+                  <input class="input" id="donateQty" type="number" min="1" max="500" value="5" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="donateTitle" data-i18n="lblBookDesc">Book Title / Bundle Description</label>
+                <input class="input" id="donateTitle" required placeholder="e.g., Class 10 Science &amp; Social Guides" />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="donateCat" data-i18n="lblCategory">Category</label>
+                  <select id="donateCat">
+                    <option>Academic &amp; NCERT</option>
+                    <option>Competitive Exams</option>
+                    <option>Agriculture &amp; Rural Tech</option>
+                    <option>Children &amp; Youth</option>
+                    <option>Literature &amp; Civics</option>
+                    <option>Digital Literacy</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="donateCond" data-i18n="lblCondition">Condition</label>
+                  <select id="donateCond">
+                    <option>New</option>
+                    <option>Gently Used</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-dark" style="width: 100%;" data-i18n="btnDonate">Add Donated Books to Catalog</button>
+            </form>
+          </div>
+
+          <div class="paper-card">
+            <h3 data-i18n="donFeedTitle">Recent Community Contributions</h3>
+            <div class="feed-list" id="donationsFeed"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROOM 5: PROGRAMS & TEAM -->
+      <div class="room-panel" id="room-programs">
+        <div class="room-head">
+          <div>
+            <span class="room-kicker" data-i18n="progKicker">VOLUME V &bull; COMMUNITY &amp; PROJECT TEAM</span>
+            <h2 data-i18n="progHeading">Weekly Programs, Library Blueprint &amp; Team</h2>
+            <p data-i18n="progDesc">Recurring reading circles, youth exam clubs, and the student engineering team behind this Panchayat Library model.</p>
+          </div>
+          <div class="room-head-actions">
+            <button type="button" class="btn btn-light" id="resetDemoBtn" data-i18n="btnResetDemo">Reset Demo Data</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 1.5rem;">
+          <div class="feed-list" id="eventsList" style="margin-top: 0;"></div>
+          <div class="paper-card">
+            <img src="assets/hero-library.jpg" alt="Panchayat Library Reading Hall" style="width: 100%; border-radius: 8px; margin-bottom: 0.9rem;" />
+            <h3 data-i18n="blueprintTitle">400 Sq. Ft. Panchayat Library Blueprint</h3>
+            <p style="margin-bottom: 0.65rem;" data-i18n="blueprintDesc">Converts an existing Gram Panchayat room into four active zones:</p>
+            <ul style="padding-left: 1.2rem; display: grid; gap: 0.35rem; font-size: 0.92rem; color: #3b3b39;">
+              <li><strong>Quiet Study Zone:</strong> 12 seats with daylight &amp; solar LED backup</li>
+              <li><strong>Multilingual Stacks:</strong> 500+ books across 6 categorized racks</li>
+              <li><strong>Digital Learning Desk:</strong> 2 desktops with offline DIKSHA &amp; E-Seva</li>
+              <li><strong>Notice Wall:</strong> Exam alerts, crop advisories &amp; Gram Sabha news</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="color: #fff; font-size: 1.35rem; letter-spacing: 0.06em; margin-bottom: 0.9rem;" data-i18n="teamHeading">PROJECT TEAM MEMBERS</h3>
+        <div class="team-grid" id="teamGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Issue Book Modal -->
+  <div class="modal-backdrop" id="issueModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 data-i18n="modalIssueTitle">Issue / Reserve Book</h3>
+        <button class="close-btn" data-close="issueModal" type="button">&times;</button>
+      </div>
+      <form id="issueForm">
+        <input type="hidden" id="issueBookId" />
+        <p id="issueBookTitle" style="font-weight: 700; color: #1b4332; margin-bottom: 0.9rem;"></p>
+        <div class="form-group">
+          <label for="borrowerName" data-i18n="cardLblName">Member Full Name</label>
+          <input class="input" id="borrowerName" required placeholder="Enter registered member name" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="borrowerId">Library Card ID</label>
+            <input class="input" id="borrowerId" required placeholder="e.g., GP-2026-103" />
+          </div>
+          <div class="form-group">
+            <label for="dueDate">Return Due Date</label>
+            <input class="input" id="dueDate" type="date" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-dark" style="width: 100%;" data-i18n="btnConfirmIssue">Confirm Book Issue (14 Days)</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Issued Books Modal -->
+  <div class="modal-backdrop" id="issuedModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 data-i18n="modalIssuedTitle">Currently Issued Books</h3>
+        <button class="close-btn" data-close="issuedModal" type="button">&times;</button>
+      </div>
+      <div class="feed-list" id="issuedList"></div>
+    </div>
+  </div>
+
+  <!-- Add Book Modal -->
+  <div class="modal-backdrop" id="addBookModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 data-i18n="modalAddBookTitle">Catalog New Library Book</h3>
+        <button class="close-btn" data-close="addBookModal" type="button">&times;</button>
+      </div>
+      <form id="addBookForm">
+        <div class="form-group">
+          <label for="newBookTitle">Book Title</label>
+          <input class="input" id="newBookTitle" required placeholder="Enter book title" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="newBookAuthor">Author / Publisher</label>
+            <input class="input" id="newBookAuthor" required placeholder="Author name" />
+          </div>
+          <div class="form-group">
+            <label for="newBookCopies">Copies</label>
+            <input class="input" id="newBookCopies" type="number" min="1" max="50" value="3" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="newBookCat" data-i18n="lblCategory">Category</label>
+            <select id="newBookCat">
+              <option>Academic &amp; NCERT</option>
+              <option>Competitive Exams</option>
+              <option>Agriculture &amp; Rural Tech</option>
+              <option>Children &amp; Youth</option>
+              <option>Literature &amp; Civics</option>
+              <option>Digital Literacy</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="newBookLang" data-i18n="cardLblLang">Language</label>
+            <select id="newBookLang"></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="newBookSummary">Short Description</label>
+          <textarea id="newBookSummary" rows="2" placeholder="Brief summary for readers..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-dark" style="width: 100%;" data-i18n="btnAddShelf">Add Book to Shelf</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Digital Guide & Stats Modal -->
+  <div class="modal-backdrop" id="infoModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="infoModalTitle">Information</h3>
+        <button class="close-btn" data-close="infoModal" type="button">&times;</button>
+      </div>
+      <div id="infoModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
